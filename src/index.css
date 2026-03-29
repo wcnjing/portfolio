@@ -1,0 +1,165 @@
+/* ── CSS Variables ────────────────────────────── */
+:root {
+  --bg:         #e8dfc8;
+  --surface:    #ddd4ba;
+  --surface2:   #d1c7a8;
+  --border:     #b5a882;
+  --accent:     #3d7a32;
+  --accent2:    #357a92;
+  --accent3:    #7da03a;
+  --text:       #2d2518;
+  --muted:      #635840;
+  --white:      #ffffff;
+  --gold:       #d4a520;
+  --font:       'Nunito', 'Inter', system-ui, sans-serif;
+  --pixel:      'Press Start 2P', monospace;
+  --mono:       ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --radius:     4px;
+  --radius-sm:  2px;
+  --transition: 0.22s ease;
+  --bounce:     cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Reset ────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--accent2);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Shared section layout ────────────────────── */
+.section {
+  padding: 100px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-alt {
+  background-color: var(--surface);
+}
+
+.section-label {
+  font-family: var(--pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::before {
+  content: '>';
+  color: var(--accent3);
+  font-size: 0.55rem;
+}
+
+.section-title {
+  font-family: var(--font);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 52px;
+}
+
+/* ── Fade-up animation ────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+
+/* ── Weather: Rainy ──────────────────────────── */
+[data-weather="rainy"] {
+  --bg:         #c8d5d8;
+  --surface:    #bccacd;
+  --surface2:   #aebfc3;
+  --border:     #8aa0a6;
+  --accent:     #2a6b5a;
+  --accent2:    #3a7a9a;
+  --accent3:    #5a9a7a;
+  --text:       #1a2a2e;
+  --muted:      #4a6268;
+  --gold:       #8a9a40;
+}
+
+/* ── Weather: Night ──────────────────────────── */
+[data-weather="night"] {
+  --bg:         #1a1a2e;
+  --surface:    #16213e;
+  --surface2:   #0f3460;
+  --border:     #2a3a5e;
+  --accent:     #6dd5a0;
+  --accent2:    #a78bfa;
+  --accent3:    #5ae0c0;
+  --text:       #d0d8f0;
+  --muted:      #8090b8;
+  --gold:       #f0c040;
+  --white:      #e8eaf0;
+}
+
+/* ── Weather: Snowy ──────────────────────────── */
+[data-weather="snowy"] {
+  --bg:         #e8ecf0;
+  --surface:    #dce2e8;
+  --surface2:   #d0d8e0;
+  --border:     #b0bcc8;
+  --accent:     #3a6a8a;
+  --accent2:    #5a8aaa;
+  --accent3:    #6aaac8;
+  --text:       #1e2a34;
+  --muted:      #5a6a78;
+  --gold:       #c0a040;
+}
+
+/* ── Smooth weather transition ───────────────── */
+body, .section-alt, .navbar, .navbar.scrolled,
+.bento-bio, .bento-photo, .about-stats,
+.skills-group, .skill-tag, .project-card,
+.social-link, .weather-btn, .weather-dropdown,
+.weather-option, .btn-primary, .footer {
+  transition: background-color 0.6s ease, color 0.4s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 768px) {
+  .section { padding: 72px 20px; }
+  .section-title { font-size: 1.7rem; }
+}

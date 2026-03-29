@@ -1,0 +1,53 @@
+.contact-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-invite {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.contact-email-btn {
+  font-size: 0.88rem;
+  margin-bottom: 32px;
+}
+
+.contact-socials {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 22px;
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--border);
+  transition: all 0.25s var(--bounce);
+}
+
+.social-link:hover {
+  border-color: var(--accent2);
+  color: var(--accent2);
+  transform: translateY(-3px);
+  box-shadow: 3px 6px 0 rgba(53, 122, 146, 0.35);
+}
+
+.social-link:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 var(--border);
+}
