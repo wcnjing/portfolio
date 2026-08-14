@@ -21,14 +21,12 @@ export default function Hero() {
           <span className="hero-badge-arrow" aria-hidden="true">→</span>
         </a>
 
-        <h1 className="hero-title">
-          Building quietly,<br />from circuits to cloud
-        </h1>
+        <h1 className="hero-title">Ng Wen Jing</h1>
 
         <p className="hero-sub">
-          I'm Ng Wen Jing — a Computer Engineering student at NTU and an IMDA SG
-          Digital Scholar, currently a product manager intern at GovTech. I learn
-          by building, across AI, quantum computing, and infrastructure.
+          Computer Engineering student at NTU and IMDA SG Digital Scholar,
+          currently a product manager intern at GovTech. I learn by building —
+          across AI, quantum computing, and infrastructure.
         </p>
 
         <div className="hero-cta">

@@ -5,7 +5,7 @@ import './About.css'
 const stats = [
   { value: 4.12, decimals: 2, label: 'CGPA at NTU' },
   { value: 700, suffix: '+', label: 'EventSonar subs' },
-  { value: 6, suffix: '', label: 'Competitions' },
+  { value: 5, suffix: '', label: 'Competitions' },
   { text: 'AWS', label: 'Cloud certified' },
 ]
 

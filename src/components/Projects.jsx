@@ -2,6 +2,9 @@ import SpotlightCard from './SpotlightCard'
 import ScrollReveal from './ScrollReveal'
 import './Projects.css'
 
+/* Ordered by strength of signal, not by date: shipped things with real
+   users or a top placement first, then technical depth, then older work.
+   Keep new entries in that spirit rather than appending chronologically. */
 const projects = [
   {
     year: '2025 — Present',
@@ -9,24 +12,18 @@ const projects = [
     desc: 'A curated hackathon and event feed grown to 700+ subscribers, aggregating ~125 events per sweep from REST APIs, HTML scraping, and an IMAP inbox with PDF/image parsing. A SQLite queue and drip scheduler let a 30-minute cron post one message per run — pacing without billing idle CI minutes. Covered by 66 offline tests.',
     tags: ['Python', 'SQLite', 'REST APIs', 'IMAP', 'Cron', 'Web scraping'],
     award: '700+ subscribers',
-    github: null,
+    live: 'https://t.me/EventSonar',
+    liveLabel: 'Telegram channel',
+    github: 'https://github.com/wcnjing/hackathon-radar',
   },
   {
     year: '2026',
-    title: 'SafeSpace — Drill Mode',
-    desc: 'Consent-based scam drills for families — realistic call, SMS, and email scenarios followed by a clear reveal and debrief. Voice runs through Vapi, SMS through Twilio, and email through Google Apps Script, with every channel gated on verified ownership. Signed first-party links keep scoring exactly-once, scenarios use only fictional institutions, and a distress off-ramp ends any drill without costing progress.',
+    title: 'Huawei Tech4City 2026',
+    desc: 'SafeSpace — Drill Mode. Consent-based scam drills for families: realistic call, SMS, and email scenarios followed by a clear reveal and debrief. Voice runs through Vapi, SMS through Twilio, and email through Google Apps Script, with every channel gated on verified ownership. Signed first-party links keep scoring exactly-once, scenarios use only fictional institutions, and a distress off-ramp ends any drill without costing progress.',
     tags: ['TypeScript', 'React', 'Express', 'Vapi', 'Twilio', 'Tailwind', 'Redis'],
-    award: 'Tech4City semi-finalist',
+    award: 'Finalist',
     live: 'https://huawei-2026.vercel.app',
     github: 'https://github.com/wcnjing/huawei-2026',
-  },
-  {
-    year: '2026',
-    title: 'AI Clinic Kiosk Simulator',
-    desc: 'Contactless vitals detection using rPPG, integrated with SEA-LION and Groq LLMs plus MediaPipe for real-time health triage.',
-    tags: ['Python', 'MediaPipe', 'SEA-LION', 'Groq', 'rPPG'],
-    award: null,
-    github: 'https://github.com/wcnjing/Synapxe-2026-AI-Innovation-Challenge',
   },
   {
     year: 'Dec 2025 — Jan 2026',
@@ -37,11 +34,11 @@ const projects = [
     github: null,
   },
   {
-    year: 'Aug — Sep 2025',
-    title: 'SAP Hackathon 2025',
-    desc: 'Led a team of 4 to build a web app with an integrated chatbot using OpenAI, LangChain, RAG, and a Flask API.',
-    tags: ['OpenAI', 'LangChain', 'RAG', 'Flask', 'Python'],
-    award: 'Semi-finals',
+    year: 'Oct — Nov 2024',
+    title: 'ByteHackz 2024',
+    desc: 'Led a team of 5 to build a two-factor attendance app with Flutter, Arduino, and a Bluetooth module, written in C++ and Dart.',
+    tags: ['Flutter', 'Arduino', 'Bluetooth', 'Dart', 'C++'],
+    award: '1st Runner Up',
     github: null,
   },
   {
@@ -53,11 +50,11 @@ const projects = [
     github: 'https://github.com/Creative-NH/QTC-ASG1',
   },
   {
-    year: 'Oct — Nov 2024',
-    title: 'ByteHackz 2024',
-    desc: 'Led a team of 5 to build a two-factor attendance app with Flutter, Arduino, and a Bluetooth module, written in C++ and Dart.',
-    tags: ['Flutter', 'Arduino', 'Bluetooth', 'Dart', 'C++'],
-    award: '1st Runner Up',
+    year: 'Aug — Sep 2025',
+    title: 'SAP Hackathon 2025',
+    desc: 'Led a team of 4 to build a web app with an integrated chatbot using OpenAI, LangChain, RAG, and a Flask API.',
+    tags: ['OpenAI', 'LangChain', 'RAG', 'Flask', 'Python'],
+    award: 'Semi-finals',
     github: null,
   },
   {
@@ -84,7 +81,7 @@ export default function Projects() {
         </ScrollReveal>
 
         <div className="projects-grid">
-          {projects.map(({ year, title, desc, tags, award, live, github }, i) => (
+          {projects.map(({ year, title, desc, tags, award, live, liveLabel, github }, i) => (
             <ScrollReveal key={title} delay={(i % 2) * 70}>
               <SpotlightCard className="project">
                 <div className="project-top">
@@ -110,7 +107,7 @@ export default function Projects() {
                         rel="noopener noreferrer"
                         className="project-link is-primary"
                       >
-                        Live demo
+                        {liveLabel ?? 'Live demo'}
                         <span aria-hidden="true">↗</span>
                       </a>
                     )}
