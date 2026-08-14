@@ -1,4 +1,4 @@
-/* App wrapper — minimal, sections handle their own layout */
+/* App shell — sections own their layout */
 .app {
   display: flex;
   flex-direction: column;

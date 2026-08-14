@@ -1,0 +1,33 @@
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Soft purple wash, brightest just above the fold */
+.starfield-nebula {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 130%;
+  background:
+    radial-gradient(60% 50% at 50% 18%, rgba(120, 84, 190, 0.28), transparent 70%),
+    radial-gradient(40% 38% at 18% 42%, rgba(78, 62, 140, 0.20), transparent 72%),
+    radial-gradient(46% 40% at 84% 30%, rgba(96, 66, 158, 0.16), transparent 72%);
+  filter: blur(6px);
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--star-opacity);
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: calc(var(--star-opacity) * 0.35); }
+  50%      { opacity: var(--star-opacity); }
+}

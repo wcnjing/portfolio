@@ -1,144 +1,92 @@
-/* ── Bio + Photo row ──────────────────────────── */
-.about-bento {
+.about-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 20px;
-  margin-bottom: 28px;
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 56px;
+  align-items: start;
 }
 
-.bento-bio {
-  background: var(--bg);
-  border: 2.5px solid var(--border);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  box-shadow: 3px 3px 0 var(--border);
+.about-bio p {
+  color: var(--fg-muted);
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
-.about-bio {
-  font-size: 0.88rem;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 0;
-}
-
-.bento-photo {
-  background: var(--bg);
-  border: 2.5px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  box-shadow: 3px 3px 0 var(--border);
-  max-height: 340px;
-}
+.about-bio p + p { margin-top: 18px; }
 
 .about-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  transform: scale(1.15);
-  border-radius: var(--radius-sm);
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-elev);
 }
 
-/* ── Stats — full width below ────────────────── */
+.about-photo img {
+  width: 100%;
+  /* height:auto is required — the width/height attributes on the <img>
+     are presentational hints that otherwise beat aspect-ratio. */
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.02);
+}
+
+/* ── Stats ─────────────────────────────────────
+   One bordered strip, hairline-divided.           */
 .about-stats {
-  background: var(--bg);
-  border: 2.5px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 56px;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 16px;
-  flex-wrap: wrap;
-  box-shadow: 3px 3px 0 var(--border);
-  max-width: 900px;
-  margin: 0 auto;
+  background: var(--bg-elev);
+  overflow: hidden;
 }
 
 .stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-width: 72px;
+  gap: 6px;
+  padding: 26px 24px;
 }
+
+.stat + .stat { border-left: 1px solid var(--border); }
 
 .stat-value {
-  font-family: var(--pixel);
-  font-size: 1.1rem;
-  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1;
-  display: flex;
-  align-items: baseline;
-  overflow: hidden;
-}
-
-.stat-digit {
-  display: inline-block;
-  min-width: 0.8em;
-  text-align: center;
-  transition: transform 0.08s ease;
-}
-
-.stat-digit.rolling {
-  animation: digitRoll 0.08s ease;
-}
-
-@keyframes digitRoll {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  40%  { opacity: 1; }
-  100% { transform: translateY(0); }
-}
-
-.stat-suffix {
-  opacity: 0;
-  transform: scale(0);
-  transition: opacity 0.3s ease, transform 0.3s var(--bounce);
-  font-size: 0.9rem;
-}
-
-.stat-suffix.show {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.stat-text {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s ease, transform 0.4s var(--bounce);
-}
-
-.stat-text.revealed {
-  opacity: 1;
-  transform: translateY(0);
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
 }
 
-/* ── Responsive ────────────────────────────────── */
-@media (max-width: 768px) {
-  .about-bento {
+@media (max-width: 900px) {
+  .about-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .bento-photo {
-    max-height: 320px;
+  .about-photo {
+    max-width: 320px;
   }
+}
+
+@media (max-width: 640px) {
+  .about-stats { grid-template-columns: repeat(2, 1fr); }
+
+  .stat + .stat { border-left: none; }
+  .stat:nth-child(even) { border-left: 1px solid var(--border); }
+  .stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
+
+  .stat { padding: 20px 18px; }
+  .stat-value { font-size: 1.625rem; }
 }

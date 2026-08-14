@@ -1,0 +1,52 @@
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 28px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.footer-logo-mark {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: linear-gradient(140deg, var(--accent-fg), var(--accent));
+}
+
+.footer-note {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+.footer-year {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--fg-dim);
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .footer-note { margin-left: 0; }
+}

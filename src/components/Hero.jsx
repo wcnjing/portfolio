@@ -1,63 +1,61 @@
-import { useState, useEffect } from 'react'
-import { useWeather } from './WeatherContext'
-import Fireflies from './Fireflies'
+import Starfield from './Starfield'
 import './Hero.css'
 
-const FULL_NAME = 'Ng Wen Jing'
+const focus = [
+  { label: 'currently', value: 'Technical Product Manager Intern · GovTech' },
+  { label: 'education', value: 'BEng Computer Engineering · NTU · CGPA 4.12' },
+  { label: 'interests', value: 'AI · Quantum Computing · Cloud · DevOps' },
+  { label: 'available', value: 'Internships from Jan 2027', accent: true },
+]
 
 export default function Hero() {
-  const { weather } = useWeather()
-  const [displayed, setDisplayed] = useState('')
-  const [done, setDone] = useState(false)
-
-  useEffect(() => {
-    let i = 0
-    const delay = setTimeout(() => {
-      const interval = setInterval(() => {
-        i++
-        setDisplayed(FULL_NAME.slice(0, i))
-        if (i === FULL_NAME.length) {
-          clearInterval(interval)
-          setDone(true)
-        }
-      }, 80)
-      return () => clearInterval(interval)
-    }, 400)
-    return () => clearTimeout(delay)
-  }, [])
-
-  const showFireflies = weather === 'sunny' || weather === 'night'
-
   return (
-    <section className="hero" id="hero">
-      <img
-        src="/frog-pond.png"
-        alt=""
-        className="hero-bg"
-        aria-hidden="true"
-      />
-      <div className="hero-overlay" aria-hidden="true" />
-      {showFireflies && <Fireflies count={weather === 'night' ? 20 : 15} />}
+    <section className="hero" id="top">
+      <Starfield count={90} />
+      <div className="hero-fade" aria-hidden="true" />
 
-      {/* Pond effects */}
-      <div className="hero-ripple" aria-hidden="true" />
-      <div className="hero-ripple" aria-hidden="true" />
-      <div className="hero-ripple" aria-hidden="true" />
-      <div className="hero-pad hero-pad-1" aria-hidden="true" />
-      <div className="hero-pad hero-pad-2" aria-hidden="true" />
-      <div className="hero-pad hero-pad-3" aria-hidden="true" />
+      <div className="hero-inner">
+        <a className="hero-badge" href="#experience">
+          <span className="hero-badge-dot" aria-hidden="true" />
+          Now: Technical Product Manager Intern at GovTech
+          <span className="hero-badge-arrow" aria-hidden="true">→</span>
+        </a>
 
-      <div className="hero-content fade-up">
-        <p className="hero-greeting">Hi, I'm</p>
-        <h1 className="hero-name">
-          {displayed}
-          <span className={`hero-cursor${done ? ' hide' : ''}`}>|</span>
+        <h1 className="hero-title">
+          Building quietly,<br />from circuits to cloud
         </h1>
-        <p className="hero-subtitle">Computer Engineering Student & Full-Stack Developer</p>
-        <p className="hero-tagline">I build things from quantum circuits to React apps.</p>
+
+        <p className="hero-sub">
+          I'm Ng Wen Jing — a Computer Engineering student at NTU and an IMDA SG
+          Digital Scholar, currently a product manager intern at GovTech. I learn
+          by building, across AI, quantum computing, and infrastructure.
+        </p>
+
         <div className="hero-cta">
-          <a href="#projects" className="btn btn-primary">View My Work</a>
-          <a href="#contact" className="btn btn-outline">Get In Touch</a>
+          <a href="#projects" className="btn btn-primary">View my work →</a>
+          <a href="#contact" className="btn btn-ghost">Get in touch</a>
+        </div>
+
+        <div className="hero-panel card">
+          <div className="hero-panel-bar">
+            <span className="hero-panel-mark" aria-hidden="true" />
+            <span className="hero-panel-path">
+              ngwenjing <span className="hero-panel-sep">/</span> overview
+            </span>
+            <span className="hero-panel-live">
+              <span className="hero-panel-pulse" aria-hidden="true" />
+              available
+            </span>
+          </div>
+
+          <dl className="hero-panel-body">
+            {focus.map(({ label, value, accent }) => (
+              <div className="hero-row" key={label}>
+                <dt>{label}</dt>
+                <dd className={accent ? 'is-accent' : undefined}>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

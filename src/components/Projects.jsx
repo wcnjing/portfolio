@@ -1,45 +1,62 @@
-import './Projects.css'
-import TiltCard from './TiltCard'
+import SpotlightCard from './SpotlightCard'
 import ScrollReveal from './ScrollReveal'
+import './Projects.css'
 
 const projects = [
   {
+    year: '2025 — Present',
+    title: 'EventSonar',
+    desc: 'A curated hackathon and event feed grown to 700+ subscribers, aggregating ~125 events per sweep from REST APIs, HTML scraping, and an IMAP inbox with PDF/image parsing. A SQLite queue and drip scheduler let a 30-minute cron post one message per run — pacing without billing idle CI minutes. Covered by 66 offline tests.',
+    tags: ['Python', 'SQLite', 'REST APIs', 'IMAP', 'Cron', 'Web scraping'],
+    award: '700+ subscribers',
+    github: null,
+  },
+  {
+    year: '2026',
+    title: 'SafeSpace — Drill Mode',
+    desc: 'Consent-based scam drills for families — realistic call, SMS, and email scenarios followed by a clear reveal and debrief. Voice runs through Vapi, SMS through Twilio, and email through Google Apps Script, with every channel gated on verified ownership. Signed first-party links keep scoring exactly-once, scenarios use only fictional institutions, and a distress off-ramp ends any drill without costing progress.',
+    tags: ['TypeScript', 'React', 'Express', 'Vapi', 'Twilio', 'Tailwind', 'Redis'],
+    award: 'Tech4City semi-finalist',
+    live: 'https://huawei-2026.vercel.app',
+    github: 'https://github.com/wcnjing/huawei-2026',
+  },
+  {
     year: '2026',
     title: 'AI Clinic Kiosk Simulator',
-    desc: 'Contactless vitals detection using rPPG, integrated with SEA-LION & Groq LLMs and MediaPipe for real-time health triage.',
+    desc: 'Contactless vitals detection using rPPG, integrated with SEA-LION and Groq LLMs plus MediaPipe for real-time health triage.',
     tags: ['Python', 'MediaPipe', 'SEA-LION', 'Groq', 'rPPG'],
     award: null,
     github: 'https://github.com/wcnjing/Synapxe-2026-AI-Innovation-Challenge',
   },
   {
-    year: '2025',
-    title: 'SBS Hackathon',
-    desc: 'Designed an innovative tunnel wind energy harvesting system to power underground transit infrastructure.',
-    tags: ['Energy', 'Innovation', 'Prototyping'],
+    year: 'Dec 2025 — Jan 2026',
+    title: 'SBS Hackathon 2025',
+    desc: 'Modeled a renewable energy system using wind turbines in MRT relief shafts, then 3D-modeled and printed a working turbine alongside a dashboard of researched figures.',
+    tags: ['Energy', '3D Printing', 'CAD', 'Dashboard'],
     award: '1st Place · $3,000',
     github: null,
   },
   {
-    year: '2025',
-    title: 'SAP Hackathon',
-    desc: 'Built a retrieval-augmented generation (RAG) chatbot for enterprise knowledge discovery using OpenAI & LangChain.',
+    year: 'Aug — Sep 2025',
+    title: 'SAP Hackathon 2025',
+    desc: 'Led a team of 4 to build a web app with an integrated chatbot using OpenAI, LangChain, RAG, and a Flask API.',
     tags: ['OpenAI', 'LangChain', 'RAG', 'Flask', 'Python'],
     award: 'Semi-finals',
     github: null,
   },
   {
     year: '2025',
-    title: "Shor's & Bernstein Implementation",
-    desc: 'Implemented Shor\'s factoring algorithm and Bernstein–Vazirani quantum circuits using Qiskit.',
-    tags: ['Qiskit', 'Python', "Shor's", 'Bernstein–Vazirani'],
+    title: "Shor's, Grover's & Bernstein",
+    desc: "Implemented Bernstein–Vazirani, Grover's, and Shor's algorithms in Qiskit, demonstrating quantum speedup over classical approaches in search and factorisation problems.",
+    tags: ['Qiskit', 'Python', "Shor's", "Grover's", 'Bernstein–Vazirani'],
     award: null,
     github: 'https://github.com/Creative-NH/QTC-ASG1',
   },
   {
-    year: '2024',
-    title: 'ByteHackz 2FA Attendance App',
-    desc: 'Two-factor attendance system using Flutter frontend, Arduino Bluetooth beacons, and biometric verification.',
-    tags: ['Flutter', 'Arduino', 'Bluetooth', '2FA'],
+    year: 'Oct — Nov 2024',
+    title: 'ByteHackz 2024',
+    desc: 'Led a team of 5 to build a two-factor attendance app with Flutter, Arduino, and a Bluetooth module, written in C++ and Dart.',
+    tags: ['Flutter', 'Arduino', 'Bluetooth', 'Dart', 'C++'],
     award: '1st Runner Up',
     github: null,
   },
@@ -55,39 +72,62 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section className="section-alt" id="projects">
+    <section id="projects" className="section-divider">
       <div className="section">
         <ScrollReveal>
-          <p className="section-label">What I've Built</p>
-          <h2 className="section-title">Projects</h2>
+          <p className="section-label">Work</p>
+          <h2 className="section-title">Things I've built</h2>
+          <p className="section-intro">
+            Hackathon wins, coursework taken further than it needed to go, and a
+            few problems I just wanted to solve.
+          </p>
         </ScrollReveal>
 
         <div className="projects-grid">
-          {projects.map(({ year, title, desc, tags, award, github }, i) => (
-            <ScrollReveal key={title} delay={i * 100}>
-              <TiltCard className="project-card">
-                <div className="project-header">
+          {projects.map(({ year, title, desc, tags, award, live, github }, i) => (
+            <ScrollReveal key={title} delay={(i % 2) * 70}>
+              <SpotlightCard className="project">
+                <div className="project-top">
                   <span className="project-year">{year}</span>
                   {award && <span className="project-award">{award}</span>}
                 </div>
+
                 <h3 className="project-title">{title}</h3>
                 <p className="project-desc">{desc}</p>
-                <div className="project-tags">
+
+                <ul className="project-tags">
                   {tags.map(tag => (
-                    <span className="project-tag" key={tag}>{tag}</span>
+                    <li className="project-tag" key={tag}>{tag}</li>
                   ))}
-                </div>
-                {github && (
-                  <a
-                    href={github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-link"
-                  >
-                    View on GitHub →
-                  </a>
+                </ul>
+
+                {(live || github) && (
+                  <div className="project-links">
+                    {live && (
+                      <a
+                        href={live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link is-primary"
+                      >
+                        Live demo
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {github && (
+                      <a
+                        href={github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link"
+                      >
+                        View on GitHub
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </div>
                 )}
-              </TiltCard>
+              </SpotlightCard>
             </ScrollReveal>
           ))}
         </div>

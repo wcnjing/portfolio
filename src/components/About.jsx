@@ -1,74 +1,42 @@
 import { useState, useEffect, useRef } from 'react'
+import ScrollReveal from './ScrollReveal'
 import './About.css'
 
 const stats = [
-  { value: 2, suffix: '', label: 'Internships' },
-  { value: 4, suffix: '+', label: 'Hackathons' },
-  { value: 6, suffix: '+', label: 'Projects' },
-  { value: null, text: 'AWS', label: 'Certified' },
+  { value: 4.12, decimals: 2, label: 'CGPA at NTU' },
+  { value: 700, suffix: '+', label: 'EventSonar subs' },
+  { value: 6, suffix: '', label: 'Competitions' },
+  { text: 'AWS', label: 'Cloud certified' },
 ]
 
-/* ── Slot-machine counter hook ──────────────────── */
-function useSlotCounter(target, started, duration = 1200) {
-  const [display, setDisplay] = useState('0')
+/* Restrained count-up — no spin, just a settle. */
+function useCountUp(target, started, decimals = 0, duration = 900) {
+  const [n, setN] = useState(0)
 
   useEffect(() => {
-    if (!started || target === null) return
-
-    const totalFrames = 30
-    const interval = duration / totalFrames
-    let frame = 0
-    const spinFrames = Math.floor(totalFrames * 0.6)
-    const countFrames = totalFrames - spinFrames
-
-    const timer = setInterval(() => {
-      frame++
-      if (frame <= spinFrames) {
-        setDisplay(String(Math.floor(Math.random() * 10)))
-      } else {
-        const progress = (frame - spinFrames) / countFrames
-        const current = Math.round(progress * target)
-        setDisplay(String(Math.min(current, target)))
-      }
-
-      if (frame >= totalFrames) {
-        clearInterval(timer)
-        setDisplay(String(target))
-      }
-    }, interval)
-
-    return () => clearInterval(timer)
+    if (!started || target == null) return
+    let raf
+    const start = performance.now()
+    const tick = now => {
+      const t = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - t, 3)
+      setN(eased * target)
+      if (t < 1) raf = requestAnimationFrame(tick)
+      else setN(target)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
   }, [target, started, duration])
 
-  return display
+  return n.toFixed(decimals)
 }
 
-function SlotStat({ value, suffix, text, label, started, delay }) {
-  const [active, setActive] = useState(false)
-  const display = useSlotCounter(value, active)
-
-  useEffect(() => {
-    if (!started) return
-    const timer = setTimeout(() => setActive(true), delay)
-    return () => clearTimeout(timer)
-  }, [started, delay])
-
-  if (text) {
-    return (
-      <div className="stat">
-        <span className={`stat-value stat-text ${active ? 'revealed' : ''}`}>
-          {text}
-        </span>
-        <span className="stat-label">{label}</span>
-      </div>
-    )
-  }
-
+function Stat({ value, suffix, text, label, decimals, started }) {
+  const n = useCountUp(value, started, decimals)
   return (
     <div className="stat">
       <span className="stat-value">
-        <span className={`stat-digit ${active ? 'rolling' : ''}`}>{active ? display : '0'}</span>
-        {suffix && <span className={`stat-suffix ${active && display === String(value) ? 'show' : ''}`}>{suffix}</span>}
+        {text ?? n}{suffix}
       </span>
       <span className="stat-label">{label}</span>
     </div>
@@ -76,70 +44,74 @@ function SlotStat({ value, suffix, text, label, started, delay }) {
 }
 
 export default function About() {
-  const statsRef = useRef(null)
-  const [statsVisible, setStatsVisible] = useState(false)
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const el = statsRef.current
+    const el = ref.current
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setStatsVisible(true)
+          setVisible(true)
           observer.disconnect()
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.4 }
     )
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section className="section-alt" id="about">
-      <div className="section about-inner fade-up">
-        <p className="section-label">About Me</p>
-        <h2 className="section-title">Who I Am</h2>
+    <section id="about" className="section-divider">
+      <div className="section">
+        <ScrollReveal>
+          <p className="section-label">About</p>
+          <h2 className="section-title">Learning by building</h2>
+          <p className="section-intro">
+            A short version of how I got here and what I'm drawn to.
+          </p>
+        </ScrollReveal>
 
-        {/* Bio + Photo row */}
-        <div className="about-bento">
-          <div className="bento-bio">
-            <p className="about-bio">
-              I'm a Year 1 Computer Engineering student at NTU. Before that, I
-              studied Information Technology at Ngee Ann Polytechnic, where I built
-              a strong foundation in tech and got hands-on experience across
-              different domains early on.
-            </p>
-            <p className="about-bio">
-              I learn best by building. Hackathons, internships, and personal
-              projects have been my way of exploring different areas of tech and
-              picking up skills along the way.
-            </p>
-            <p className="about-bio">
-              My interests span AI, Quantum Computing, Cloud, and DevOps.
-              I'm driven by the idea that technology should solve real problems,
-              and I'm always looking for the next opportunity to build, learn,
-              and grow.
-            </p>
+        <ScrollReveal delay={80}>
+          <div className="about-grid">
+            <div className="about-bio">
+              <p>
+                I'm a Year 2 Computer Engineering student at NTU and an IMDA SG
+                Digital Scholar. Before this I studied Information Technology at
+                Ngee Ann Polytechnic, which gave me a strong foundation and a lot
+                of hands-on time across different domains early on.
+              </p>
+              <p>
+                Right now I'm a Technical Product Manager intern at GovTech, where
+                I'm the primary PM for Dear Teacher — an AI-powered feedback
+                platform for teachers. It's taught me that shipping a product is as
+                much about the people using it as the code underneath.
+              </p>
+              <p>
+                On the side I build things I want to exist. EventSonar started as a
+                way to stop missing hackathon signups and now curates events for
+                700+ subscribers. My interests span AI, quantum computing, cloud,
+                and DevOps — I'm driven by the idea that technology should solve
+                real problems.
+              </p>
+            </div>
+
+            <div className="about-photo">
+              <img
+                src="/profile.jpg"
+                alt="Ng Wen Jing"
+                width="1000"
+                height="1250"
+              />
+            </div>
           </div>
+        </ScrollReveal>
 
-          <div className="bento-photo">
-            <img src="/profile.jpg" alt="Ng Wen Jing" className="about-photo" />
-          </div>
-        </div>
-
-        {/* Stats — full width below */}
-        <div className="about-stats" ref={statsRef}>
-          {stats.map(({ value, suffix, text, label }, i) => (
-            <SlotStat
-              key={label}
-              value={value}
-              suffix={suffix}
-              text={text}
-              label={label}
-              started={statsVisible}
-              delay={i * 200}
-            />
+        <div className="about-stats" ref={ref}>
+          {stats.map(s => (
+            <Stat key={s.label} {...s} started={visible} />
           ))}
         </div>
       </div>

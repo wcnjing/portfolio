@@ -1,53 +1,82 @@
-.contact-inner {
+.contact {
   text-align: center;
+  max-width: 720px;
+}
+
+.contact-title { margin-bottom: 14px; }
+
+.contact-intro {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--fg-muted);
+  max-width: 52ch;
+  margin: 0 auto 32px;
+}
+
+.contact-intro strong {
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.contact-cta {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  padding: 13px 26px;
+}
+
+/* ── Social strip ──────────────────────────────── */
+.contact-socials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+
+.contact-social {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 7px;
+  padding: 24px 16px;
+  color: var(--fg-muted);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.contact-invite {
-  font-size: 1rem;
-  color: var(--muted);
-  max-width: 520px;
-  line-height: 1.8;
-  margin-bottom: 36px;
+.contact-social + .contact-social { border-left: 1px solid var(--border); }
+
+.contact-social:hover {
+  background: var(--bg-soft);
+  color: var(--fg);
 }
 
-.contact-email-btn {
-  font-size: 0.88rem;
-  margin-bottom: 32px;
+.contact-social-label {
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
-.contact-socials {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
+.contact-social-handle {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
 }
 
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--muted);
-  padding: 10px 22px;
-  border: 2.5px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  box-shadow: 3px 3px 0 var(--border);
-  transition: all 0.25s var(--bounce);
-}
+@media (max-width: 640px) {
+  .contact-socials { grid-template-columns: 1fr; }
 
-.social-link:hover {
-  border-color: var(--accent2);
-  color: var(--accent2);
-  transform: translateY(-3px);
-  box-shadow: 3px 6px 0 rgba(53, 122, 146, 0.35);
-}
+  .contact-social {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
 
-.social-link:active {
-  transform: translateY(0);
-  box-shadow: 1px 1px 0 var(--border);
+  .contact-social + .contact-social {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-social-handle { margin-left: auto; }
 }

@@ -1,0 +1,195 @@
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.role {
+  padding: 28px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.25s var(--ease);
+}
+
+.role:hover { border-color: var(--border-hi); }
+
+.role-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* A role with no bullets yet — drop the divider so it reads as a
+   deliberate compact entry rather than a truncated one. */
+.role-head.is-solo {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.role-title {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.role-org {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--accent-fg);
+}
+
+.role-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.role-period.is-current {
+  border-color: rgba(74, 222, 128, 0.28);
+  color: var(--fg-muted);
+}
+
+.role-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.role-points {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  list-style: none;
+}
+
+.role-points li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+.role-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fg-dim);
+}
+
+/* ── Education ─────────────────────────────────── */
+.edu-heading {
+  margin: 48px 0 16px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.edu-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+
+.edu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 24px;
+}
+
+.edu + .edu { border-top: 1px solid var(--border); }
+
+.edu-school {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.edu-qual {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+.edu-award {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 3px 9px;
+  border: 1px solid rgba(182, 156, 240, 0.28);
+  border-radius: 999px;
+  background: rgba(85, 63, 131, 0.22);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--accent-fg);
+}
+
+.edu-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.edu-detail {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--fg);
+}
+
+.edu-period {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .role { padding: 22px; }
+
+  .role-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .edu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .edu-meta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}

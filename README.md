@@ -1,16 +1,61 @@
-# React + Vite
+# Portfolio — Ng Wen Jing
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site. React + Vite, no UI framework — just CSS custom properties.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # -> dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Design system
 
-## React Compiler
+Dark, purple-tinted, typographic. Borders carry the structure — no shadows, no glass.
+All tokens live at the top of [`src/index.css`](src/index.css); change them there rather
+than hardcoding values in component CSS.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Token | Value | Used for |
+| --- | --- | --- |
+| `--bg` | `#13111c` | Page base |
+| `--bg-elev` | `#0d0c14` | Cards, footer — reads *inset*, darker than the page |
+| `--bg-soft` | `#191725` | Chips, hover fills |
+| `--border` | `rgba(255,255,255,.10)` | Every hairline |
+| `--border-hi` | `rgba(255,255,255,.22)` | Hover / emphasis |
+| `--accent` | `#553f83` | Primary buttons |
+| `--accent-fg` | `#b69cf0` | Accent text, glows |
+| `--serif` | IBM Plex Serif | Display type only, weight 400–500, tracking `-0.02em` |
+| `--sans` | Inter | Body and UI |
+| `--mono` | IBM Plex Mono | Labels, tags, metadata |
 
-## Expanding the ESLint configuration
+Two rules keep it coherent: **serif is for headings only**, and **sections are separated
+by a hairline (`.section-divider`), never by alternating background fills.**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Structure
+
+```
+src/
+  index.css              tokens, reset, section rhythm, .btn, .card
+  App.jsx                section order
+  components/
+    Navbar.jsx           fixed, blurs on scroll, scroll-spy + mobile sheet
+    Hero.jsx             headline + "overview" panel
+    Starfield.jsx        seeded PRNG starfield, deterministic across renders
+    About.jsx            bio, photo, count-up stats
+    Experience.jsx       GovTech role + education rows
+    Skills.jsx           grouped tag cards
+    Projects.jsx         project cards
+    SpotlightCard.jsx    cursor-following border glow
+    Contact.jsx          email CTA + social strip
+    Footer.jsx
+    ScrollReveal.jsx     IntersectionObserver fade-up wrapper
+```
+
+Content is plain arrays at the top of each section component — edit `projects` in
+`Projects.jsx`, `groups` in `Skills.jsx`, `stats` in `About.jsx`, and `roles` /
+`education` in `Experience.jsx`. Keep these in sync with the resume.
+
+## Accessibility
+
+`prefers-reduced-motion` is honoured globally in `index.css`, which neutralises the
+starfield twinkle, the reveal transitions, and smooth scrolling.

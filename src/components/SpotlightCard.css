@@ -1,0 +1,39 @@
+.spotlight {
+  position: relative;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.spotlight:hover {
+  border-color: var(--border-hi);
+  background: var(--bg-soft);
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(182, 156, 240, 0.10),
+    transparent 70%
+  );
+  transition: opacity 0.3s var(--ease);
+}
+
+.spotlight:hover .spotlight-glow { opacity: 1; }
+
+.spotlight-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+}
+
+@media (hover: none) {
+  .spotlight-glow { display: none; }
+}
