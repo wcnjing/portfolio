@@ -9,12 +9,20 @@ const projects = [
   {
     year: '2025 — Present',
     title: 'EventSonar',
-    desc: 'A curated hackathon and event feed grown to 700+ subscribers, aggregating ~125 events per sweep from REST APIs, HTML scraping, and an IMAP inbox with PDF/image parsing. A SQLite queue and drip scheduler let a 30-minute cron post one message per run — pacing without billing idle CI minutes. Covered by 66 offline tests.',
+    desc: 'A curated hackathon and event feed grown to 1,000+ subscribers, aggregating ~125 events per sweep from REST APIs, HTML scraping, and an IMAP inbox with PDF/image parsing. A SQLite queue and drip scheduler let a 30-minute cron post one message per run — pacing without billing idle CI minutes. Covered by 66 offline tests.',
     tags: ['Python', 'SQLite', 'REST APIs', 'IMAP', 'Cron', 'Web scraping'],
-    award: '700+ subscribers',
+    award: '1,000+ subscribers',
     live: 'https://t.me/EventSonar',
     liveLabel: 'Telegram channel',
     github: 'https://github.com/wcnjing/hackathon-radar',
+  },
+  {
+    year: '2026',
+    title: 'PSA Code Sprint 2026',
+    desc: 'LATCH — Look-Ahead Transhipment Connection Handler. Most containers moving through Singapore connect between ships, and when a vessel slips those connections fail quietly, usually after the window to act has closed. LATCH detects connections losing slack and puts a real choice in front of the shipping line while options still exist. I owned the agent core: triage, deliberation, gates and locks, and an append-only decision trace, covered by 303 tests and 30 disruption scenarios replayed against real AIS data. The problem framing was validated with a serving PSA planner before any code was written.',
+    tags: ['Python', 'TypeScript', 'LLM agents', 'AIS data', 'pytest'],
+    award: 'Top 8 of 1,200+',
+    github: 'https://github.com/wcnjing/latch',
   },
   {
     year: '2026',
@@ -40,14 +48,6 @@ const projects = [
     tags: ['Flutter', 'Arduino', 'Bluetooth', 'Dart', 'C++'],
     award: '1st Runner Up',
     github: null,
-  },
-  {
-    year: '2025',
-    title: "Shor's, Grover's & Bernstein",
-    desc: "Implemented Bernstein–Vazirani, Grover's, and Shor's algorithms in Qiskit, demonstrating quantum speedup over classical approaches in search and factorisation problems.",
-    tags: ['Qiskit', 'Python', "Shor's", "Grover's", 'Bernstein–Vazirani'],
-    award: null,
-    github: 'https://github.com/Creative-NH/QTC-ASG1',
   },
   {
     year: 'Aug — Sep 2025',
