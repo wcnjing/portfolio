@@ -30,11 +30,6 @@ const groups = [
       'Android Studio',
     ],
   },
-  {
-    category: 'Quantum Computing',
-    note: 'Circuit-level implementations of foundational algorithms.',
-    skills: ['Qiskit (IBM)', "Shor's", "Grover's", 'Bernstein–Vazirani'],
-  },
 ]
 
 export default function Skills() {

@@ -95,9 +95,9 @@ export default function About() {
               <p>
                 On the side I build things I want to exist. EventSonar started as a
                 way to stop missing hackathon signups and now curates events for
-                1,000+ subscribers. My interests span AI, quantum computing, cloud,
-                and DevOps — I'm driven by the idea that technology should solve
-                real problems.
+                1,000+ subscribers. My interests sit where software engineering,
+                product, and fintech meet — I'm driven by the idea that
+                technology should solve real problems.
               </p>
             </div>
 

@@ -4,7 +4,7 @@ import './Hero.css'
 const focus = [
   { label: 'currently', value: 'Technical Product Manager Intern · GovTech' },
   { label: 'education', value: 'BEng Computer Engineering · NTU · CGPA 4.12' },
-  { label: 'interests', value: 'AI · Quantum Computing · Cloud · DevOps' },
+  { label: 'interests', value: 'Software Engineering · Product · Fintech' },
   { label: 'available', value: 'Internships from Jan 2027', accent: true },
 ]
 
@@ -25,8 +25,7 @@ export default function Hero() {
 
         <p className="hero-sub">
           Computer Engineering student at NTU and IMDA SG Digital Scholar,
-          currently a product manager intern at GovTech. I learn by building —
-          across AI, quantum computing, and infrastructure.
+          currently a product manager intern at GovTech. I learn by building.
         </p>
 
         <div className="hero-cta">

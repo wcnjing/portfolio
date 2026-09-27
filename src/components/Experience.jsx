@@ -17,7 +17,7 @@ const roles = [
   {
     role: 'Software Engineering Intern',
     org: 'Accenture',
-    period: 'Oct 2024 — Apr 2025',
+    period: 'Mar 2024 — Jul 2024',
     current: false,
     points: [
       'Fixed defects across IRAS (Inland Revenue Authority of Singapore) modules during their migration to a cloud platform.',
