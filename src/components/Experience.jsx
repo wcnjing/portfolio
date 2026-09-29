@@ -38,7 +38,7 @@ const education = [
     school: 'Ngee Ann Polytechnic',
     qualification: 'Diploma in Information Technology',
     period: 'Apr 2022 — Apr 2025',
-    detail: 'CGPA 3.75',
+    detail: null,
     award: null,
   },
 ]
@@ -91,7 +91,7 @@ export default function Experience() {
                   {award && <span className="edu-award">{award}</span>}
                 </div>
                 <div className="edu-meta">
-                  <span className="edu-detail">{detail}</span>
+                  {detail && <span className="edu-detail">{detail}</span>}
                   <span className="edu-period">{period}</span>
                 </div>
               </div>
